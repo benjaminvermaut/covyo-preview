@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Covyo</title>
+<link rel="stylesheet" href="../page.css" />
+</head>
+<body>
+<main>
+  <div class="brand"><span class="mark"></span>Covyo</div>
+
+  <section id="ok" class="hidden">
+    <h1 data-t="title"></h1>
+    <p data-t="lead"></p>
+    <p><span data-t="code"></span>&nbsp;: <b id="code"></b></p>
+    <a id="open" class="open" href="#" data-t="open"></a>
+    <div class="help">
+      <p data-t="help1"></p>
+      <p data-t="help2"></p>
+      <p data-t="help3"></p>
+    </div>
+  </section>
+
+  <section id="bad" class="hidden">
+    <h1 data-t="badTitle"></h1>
+    <p data-t="badText"></p>
+  </section>
+</main>
+
+<script src="../i18n.js"></script>
+<script>
+  (function () {
+    covyoTexts({
+      fr: {
+        doc: 'Cosigner une offre sur Covyo',
+        title: 'On vous invite à cosigner une offre d’achat',
+        lead: 'Ouvrez l’invitation dans l’app Covyo pour relire l’offre et la signer avec votre compte.',
+        code: 'Code de l’invitation',
+        open: 'Ouvrir l’invitation dans Covyo',
+        help1: '<b>Rien ne se passe&nbsp;?</b> Covyo n’est probablement pas encore installé sur ce téléphone.',
+        help2: 'L’app est en test fermé&nbsp;: demandez une invitation à la personne qui vous a envoyé ce lien, installez Covyo, puis rouvrez ce lien.',
+        help3: 'Il faut un compte Covyo pour signer&nbsp;; vous pourrez le créer à l’ouverture de l’app. Vous pouvez aussi saisir le code dans Covyo&nbsp;: Profil, puis «&nbsp;Cosigner une offre&nbsp;».',
+        badTitle: 'Ce lien n’est pas valide',
+        badText: 'Demandez à la personne qui vous l’a envoyé de vous renvoyer l’invitation depuis Covyo.'
+      },
+      nl: {
+        doc: 'Een bod medeondertekenen via Covyo',
+        title: 'U wordt uitgenodigd om een aankoopbod mee te ondertekenen',
+        lead: 'Open de uitnodiging in de Covyo-app om het bod na te lezen en met uw account te ondertekenen.',
+        code: 'Code van de uitnodiging',
+        open: 'Uitnodiging openen in Covyo',
+        help1: '<b>Gebeurt er niets?</b> Covyo is waarschijnlijk nog niet geïnstalleerd op deze telefoon.',
+        help2: 'De app is in gesloten test: vraag een uitnodiging aan de persoon die u deze link stuurde, installeer Covyo en open de link opnieuw.',
+        help3: 'U hebt een Covyo-account nodig om te ondertekenen; u kunt het aanmaken wanneer u de app opent. U kunt de code ook ingeven in Covyo: Profiel, dan « Een bod medeondertekenen ».',
+        badTitle: 'Deze link is niet geldig',
+        badText: 'Vraag de persoon die hem stuurde om de uitnodiging opnieuw te versturen vanuit Covyo.'
+      },
+      en: {
+        doc: 'Co-sign an offer on Covyo',
+        title: 'You are invited to co-sign a purchase offer',
+        lead: 'Open the invitation in the Covyo app to read the offer and sign it with your account.',
+        code: 'Invitation code',
+        open: 'Open the invitation in Covyo',
+        help1: '<b>Nothing happens?</b> Covyo is probably not installed on this phone yet.',
+        help2: 'The app is in a closed beta: ask the person who sent you this link for an invitation, install Covyo, then open this link again.',
+        help3: 'You need a Covyo account to sign; you can create one when you open the app. You can also enter the code in Covyo: Profile, then “Co-sign an offer”.',
+        badTitle: 'This link is not valid',
+        badText: 'Ask the person who sent it to send the invitation again from Covyo.'
+      }
+    });
+
+    var code = (new URLSearchParams(location.search).get('c') || '').toUpperCase();
+    var valid = /^[A-Z2-9]{8}$/.test(code);
+    document.getElementById(valid ? 'ok' : 'bad').classList.remove('hidden');
+    if (valid) {
+      document.getElementById('code').textContent = code.slice(0, 4) + '-' + code.slice(4);
+      document.getElementById('open').setAttribute('href', 'covyo://cosigner/' + code);
+    }
+  })();
+</script>
+</body>
+</html>

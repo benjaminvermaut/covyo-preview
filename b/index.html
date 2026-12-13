@@ -4,65 +4,77 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
-<title>Un bien partagé sur Covyo</title>
-<style>
-  :root {
-    --bg: #f4f6fa; --card: #ffffff; --ink: #14223d; --muted: #5b6b8c;
-    --line: #dce3f2; --brand: #0e1f4d; --brand-ink: #ffffff; --soft: #eef2fa;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #0b1226; --card: #131c36; --ink: #eef2fb; --muted: #9db0d3; --line: #25325a; --brand: #ffffff; --brand-ink: #0e1f4d; --soft: #1a2547; }
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; min-height: 100%; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg); color: var(--ink);
-    display: flex; align-items: center; justify-content: center; padding: 24px 16px;
-  }
-  main { width: 100%; max-width: 420px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 28px 24px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -0.2px; margin-bottom: 22px; }
-  .mark { width: 26px; height: 26px; border-radius: 8px; background: var(--brand); }
-  h1 { font-size: 22px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -0.3px; }
-  p { margin: 0 0 14px; line-height: 1.5; color: var(--muted); font-size: 15px; }
-  .open {
-    display: block; text-align: center; text-decoration: none; background: var(--brand); color: var(--brand-ink);
-    font-weight: 700; font-size: 16px; padding: 15px 18px; border-radius: 14px; margin: 20px 0 18px;
-  }
-  .help { background: var(--soft); border-radius: 14px; padding: 14px 16px; }
-  .help b { color: var(--ink); }
-  .help p { font-size: 13.5px; margin-bottom: 8px; }
-  .help p:last-child { margin-bottom: 0; }
-  .hidden { display: none; }
-</style>
+<title>Covyo</title>
+<link rel="stylesheet" href="../page.css" />
 </head>
 <body>
 <main>
   <div class="brand"><span class="mark"></span>Covyo</div>
 
   <section id="ok" class="hidden">
-    <h1>Un bien vous a été partagé sur Covyo</h1>
-    <p>Ouvrez-le dans l’app pour voir l’annonce, l’analyse et l’emplacement du bien.</p>
-    <a id="open" class="open" href="#">Ouvrir dans Covyo</a>
+    <h1 data-t="title"></h1>
+    <p data-t="lead"></p>
+    <a id="open" class="open" href="#" data-t="open"></a>
     <div class="help">
-      <p><b>Rien ne se passe&nbsp;?</b> Covyo n’est probablement pas encore installé sur ce téléphone.</p>
-      <p>L’app est en test fermé&nbsp;: demandez une invitation à la personne qui vous a envoyé ce lien, installez Covyo, puis rouvrez ce lien.</p>
-      <p>Il faut un compte Covyo pour voir le bien&nbsp;; vous pourrez le créer à l’ouverture de l’app.</p>
+      <p data-t="help1"></p>
+      <p data-t="help2"></p>
+      <p data-t="help3"></p>
     </div>
   </section>
 
   <section id="bad" class="hidden">
-    <h1>Ce lien n’est pas valide</h1>
-    <p>Demandez à la personne qui vous l’a envoyé de vous le renvoyer depuis la fiche du bien dans Covyo.</p>
+    <h1 data-t="badTitle"></h1>
+    <p data-t="badText"></p>
   </section>
 </main>
 
+<script src="../i18n.js"></script>
 <script>
   (function () {
-    var id = new URLSearchParams(location.search).get('id') || '';
+    var t = covyoTexts({
+      fr: {
+        doc: 'Un bien partagé sur Covyo',
+        title: 'Un bien vous a été partagé sur Covyo',
+        lead: 'Ouvrez-le dans l’app pour voir l’annonce, l’analyse et l’emplacement du bien.',
+        open: 'Ouvrir dans Covyo',
+        help1: '<b>Rien ne se passe&nbsp;?</b> Covyo n’est probablement pas encore installé sur ce téléphone.',
+        help2: 'L’app est en test fermé&nbsp;: demandez une invitation à la personne qui vous a envoyé ce lien, installez Covyo, puis rouvrez ce lien.',
+        help3: 'Il faut un compte Covyo pour voir le bien&nbsp;; vous pourrez le créer à l’ouverture de l’app.',
+        badTitle: 'Ce lien n’est pas valide',
+        badText: 'Demandez à la personne qui vous l’a envoyé de vous le renvoyer depuis la fiche du bien dans Covyo.'
+      },
+      nl: {
+        doc: 'Een woning gedeeld via Covyo',
+        title: 'Er werd een woning met u gedeeld via Covyo',
+        lead: 'Open ze in de app om het zoekertje, de analyse en de ligging van de woning te bekijken.',
+        open: 'Openen in Covyo',
+        help1: '<b>Gebeurt er niets?</b> Covyo is waarschijnlijk nog niet geïnstalleerd op deze telefoon.',
+        help2: 'De app is in gesloten test: vraag een uitnodiging aan de persoon die u deze link stuurde, installeer Covyo en open de link opnieuw.',
+        help3: 'U hebt een Covyo-account nodig om de woning te bekijken; u kunt het aanmaken wanneer u de app opent.',
+        badTitle: 'Deze link is niet geldig',
+        badText: 'Vraag de persoon die hem stuurde om hem opnieuw te versturen vanuit de fiche van de woning in Covyo.'
+      },
+      en: {
+        doc: 'A home shared on Covyo',
+        title: 'A home has been shared with you on Covyo',
+        lead: 'Open it in the app to see the listing, the analysis and where the home is.',
+        open: 'Open in Covyo',
+        help1: '<b>Nothing happens?</b> Covyo is probably not installed on this phone yet.',
+        help2: 'The app is in a closed beta: ask the person who sent you this link for an invitation, install Covyo, then open this link again.',
+        help3: 'You need a Covyo account to see the home; you can create one when you open the app.',
+        badTitle: 'This link is not valid',
+        badText: 'Ask the person who sent it to send it again from the home’s page in Covyo.'
+      }
+    });
+
+    var params = new URLSearchParams(location.search);
+    var id = params.get('id') || '';
+    // Jeton du partage suivi (révocable par la personne qui partage), transmis à l'app.
+    var token = (params.get('s') || '').toUpperCase();
     var valid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+    var tokenOk = /^[A-Z2-9]{12}$/.test(token);
     document.getElementById(valid ? 'ok' : 'bad').classList.remove('hidden');
-    if (valid) document.getElementById('open').setAttribute('href', 'covyo://bien/' + id.toLowerCase());
+    if (valid) document.getElementById('open').setAttribute('href', 'covyo://bien/' + id.toLowerCase() + (tokenOk ? '?s=' + token : ''));
   })();
 </script>
 </body>
